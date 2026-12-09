@@ -24,6 +24,7 @@
       integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q="
       crossorigin="anonymous"
     />
+    <link rel="icon" href="<?php echo _HOST_URL_PUBLIC; ?>/img/logo.jpg" type="image/x-icon">
     <!--end::Fonts-->
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
     <link

@@ -86,6 +86,7 @@ class AdminController extends Controller
             $filteredData = filterData();
             $errors = [];
             $errors = validatePackage($filteredData);
+            $avatar = '';
             $isComboCategory = !empty($filteredData['category']) && $this->isComboCategory($filteredData['category']);
             if ($isComboCategory) {
                 $subNumber = 0;
@@ -101,13 +102,13 @@ class AdminController extends Controller
             if (validateImage($_FILES['avatar']) !== true) {
                 $errors['avatar'] = validateImage($_FILES['avatar']);
             } else {
-                $avt = uploadImage($_FILES['avatar']);
+                $avatar = uploadImage($_FILES['avatar']);
             }
             if (empty($errors)) {
                 $data = [
                     'sku' => $filteredData['sku'],
                     'name' => $filteredData['name'],
-                    'avatar' => $avt,
+                    'avatar' => $avatar,
                     'type' => $filteredData['type'],
                     'short_description' => $filteredData['short_description'],
                     'long_description' => $filteredData['long_description'],
@@ -187,11 +188,8 @@ class AdminController extends Controller
             if (!empty($_FILES['avatar']['name'])) {
                 $image = validateImage($_FILES['avatar']);
                 if ($image === true) {
-                    $old_avt = $avatar;
-                    $del = removeUploadImg($old_avt);
-                    if ($del) {
-                        $avatar = uploadImage($_FILES['avatar'], 'uploads/packages');
-                    }
+                    removeUploadImg($avatar);
+                    $avatar = uploadImage($_FILES['avatar']);
                 } else {
                     $errors['avatar'] = $image;
                 }
@@ -216,11 +214,19 @@ class AdminController extends Controller
                     $isComboCategory = !empty($filteredData['category']) && $this->isComboCategory($filteredData['category']);
                     if ($isComboCategory) {
                         $this->packageModel->deleteAddonsByPackageID($id);
-                        $check = false;
+                        $hasSelectedAddon = false;
+                        $check = true;
                         foreach ($filteredData['items'] ?? [] as $addonId => $sub) {
                             if (isset($sub['selected']) && $sub['selected'] === 'on') {
-                                $check = $this->packageModel->createPackagesAddon($addonId, $id, $sub['quantity']);
+                                $hasSelectedAddon = true;
+                                $result = $this->packageModel->createPackagesAddon($addonId, $id, $sub['quantity']);
+                                if (!$result) {
+                                    $check = false;
+                                }
                             }
+                        }
+                        if (!$hasSelectedAddon) {
+                            $check = false;
                         }
                         if ($check) {
                             setSessionFlash('msg', 'Cập nhật gói thành công!');
@@ -231,22 +237,29 @@ class AdminController extends Controller
                             setSessionFlash('msg_type', 'danger');
                             setSessionFlash('old_data', $filteredData);
                             setSessionFlash('errors', $errors);
-                            redirect('/admin/package/edit');
+                            redirect('/admin/package/edit?id=' . $id);
                         }
                     } else {
                         setSessionFlash('msg', 'Cập nhật gói thất bại. Vui lòng thử lại!');
                         setSessionFlash('msg_type', 'danger');
                         setSessionFlash('old_data', $filteredData);
                         setSessionFlash('errors', $errors);
-                        redirect('/admin/package/edit');
+                        redirect('/admin/package/edit?id=' . $id);
                     }
                 } else {
                     setSessionFlash('msg', 'Cập nhật gói thất bại. Vui lòng thử lại!');
                     setSessionFlash('msg_type', 'danger');
                     setSessionFlash('old_data', $filteredData);
                     setSessionFlash('errors', $errors);
-                    redirect('/admin/package/edit');
+                    redirect('/admin/package/edit?id=' . $id);
                 }
+            } else {
+                setSessionFlash('msg', 'Dữ liệu không hợp lệ, vui lòng thử lại!');
+                setSessionFlash('msg_type', 'danger');
+                setSessionFlash('old_data', $filteredData);
+                setSessionFlash('errors', $errors);
+                // Redirect back to edit page with package id so showPackageEdit does not error
+                redirect('/admin/package/edit?id=' . ($filteredData['id'] ?? ''));
             }
         }
     }

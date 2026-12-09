@@ -135,6 +135,7 @@ class AuthController extends Controller
                     'phone' => $phone,
                     'active_token' => $token,
                     'password' => $password,
+                    'status' => 'user',
                     'created_at' => date('Y-m-d H:i:s'),
                 ];
                 //insert user

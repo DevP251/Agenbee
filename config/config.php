@@ -9,6 +9,13 @@ define('_HOST_URL', $protocol . $_SERVER['HTTP_HOST'] . '/agenbee');
 define('_HOST_URL_LAYOUT', _HOST_URL . '/app/views/layouts');
 define('_HOST_URL_PUBLIC', _HOST_URL . '/public');
 
+// define('servername', 'localhost');
+// define('username', 'agenbees_phuoc');
+// define('password', 'agenbee@2026');
+// define('database', 'agenbees_agenbee');
+
+// define('_HOST_URL', 'https://' . $_SERVER['HTTP_HOST']);
+
 define('_ROOT_PATH',dirname(__DIR__));
 define('_PUBLIC_PATH', _ROOT_PATH.'/public');
 

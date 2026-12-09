@@ -191,9 +191,9 @@ body.app-body {
 
 .home-hero {
 	display: grid;
-	grid-template-columns: 1.1fr 0.9fr;
-	gap: 24px;
-	align-items: center;
+	grid-template-columns: 1fr;
+	gap: 20px;
+	align-items: stretch;
 	padding: 18px;
 	border-radius: 28px;
 	background: linear-gradient(135deg, rgba(17, 17, 17, 0.94) 0%, rgba(36, 28, 12, 0.96) 100%);
@@ -233,7 +233,6 @@ body.app-body {
 	font-size: clamp(2rem, 4vw, 4rem);
 	line-height: 1.05;
 	font-weight: 800;
-	max-width: 12ch;
 	margin: 0;
 }
 
@@ -485,10 +484,6 @@ body.app-body {
 }
 
 @media (max-width: 991.98px) {
-	.home-hero {
-		grid-template-columns: 1fr;
-	}
-
 	.home-metrics {
 		grid-template-columns: 1fr;
 	}
@@ -1083,5 +1078,277 @@ body.app-body {
 		min-width: 120px;
 	}
 
+}
+
+/* ======== FOOTER STYLES ======== */
+.app-footer {
+	background: linear-gradient(180deg, #2d2d2d 0%, #1f1f1f 100%);
+	color: #e8e8e8;
+	margin-top: auto;
+	border-top: 1px solid #404040;
+}
+
+.footer-main-content {
+	background: linear-gradient(180deg, #2d2d2d 0%, #242424 100%);
+}
+
+.footer-title {
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: #ffffff;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-bottom: 1.5rem;
+}
+
+.footer-contact {
+	line-height: 1.8;
+}
+
+.footer-company-name {
+	font-weight: 700;
+	font-size: 1rem;
+	color: #ffffff;
+}
+
+.footer-text {
+	font-size: 0.9rem;
+	color: #d1d1d1;
+	margin-bottom: 0.8rem;
+	display: flex;
+	align-items: flex-start;
+}
+
+.footer-text i {
+	color: #999;
+	min-width: 20px;
+	margin-top: 2px;
+}
+
+.footer-text a {
+	color: #d1d1d1;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.footer-text a:hover {
+	color: #ffffff;
+}
+
+.footer-hours {
+	color: #999;
+	font-size: 0.85rem;
+}
+
+.footer-links {
+	list-style: none;
+	padding: 0;
+}
+
+.footer-links li {
+	margin-bottom: 0.6rem;
+}
+
+.footer-links li a {
+	color: #c9c9c9;
+	text-decoration: none;
+	font-size: 0.9rem;
+	transition: all 0.25s ease;
+	position: relative;
+	padding-left: 0;
+	display: inline-block;
+}
+
+.footer-links li a::before {
+	content: "▸ ";
+	color: #666;
+	margin-right: 6px;
+	transition: color 0.2s ease;
+}
+
+.footer-links li a:hover {
+	color: #ffffff;
+	padding-left: 4px;
+}
+
+.footer-links li a:hover::before {
+	color: #999;
+}
+
+/* Facebook Widget */
+.footer-facebook-widget {
+	width: 100%;
+	overflow-x: hidden;
+}
+
+.fb-iframe-wrapper {
+	width: 100%;
+	max-width: 340px;
+	margin: 0 auto;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.fb-iframe-wrapper iframe {
+	width: 100% !important;
+	display: block !important;
+	max-width: 100% !important;
+}
+
+.fb-mock-card {
+	background: #ffffff;
+	border-radius: 8px;
+	padding: 12px;
+	min-width: 200px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	text-align: center;
+}
+
+.fb-mock-header {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.fb-mock-logo {
+	width: 40px;
+	height: 40px;
+	background: #1877f2;
+	color: #ffffff;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 800;
+	font-size: 1.2rem;
+	flex-shrink: 0;
+}
+
+.fb-mock-page-name {
+	font-weight: 700;
+	color: #000;
+	font-size: 0.9rem;
+}
+
+.fb-mock-followers {
+	font-size: 0.75rem;
+	color: #666;
+}
+
+.fb-mock-button {
+	background: #1877f2;
+	color: #ffffff;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 16px;
+	font-weight: 600;
+	font-size: 0.85rem;
+	text-align: center;
+	cursor: pointer;
+	width: 100%;
+	transition: background 0.2s ease;
+}
+
+.fb-mock-button:hover {
+	background: #165ac7;
+}
+
+/* Footer Middle - Certifications */
+.footer-middle {
+	background: rgba(0, 0, 0, 0.2);
+	border-color: #404040 !important;
+}
+
+.footer-cert {
+	opacity: 0.8;
+	transition: opacity 0.2s ease;
+}
+
+.footer-cert:hover {
+	opacity: 1;
+}
+
+/* Footer Credits */
+.footer-credits {
+	font-size: 0.85rem;
+	color: #c9c9c9;
+}
+
+.footer-credits a {
+	color: #c9c9c9;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.footer-credits a:hover {
+	color: #ffffff;
+}
+
+/* Footer Bottom - Copyright */
+.footer-bottom {
+	background: rgba(0, 0, 0, 0.3);
+}
+
+.footer-copyright {
+	font-size: 0.85rem;
+	color: #888;
+	letter-spacing: 0.02em;
+}
+
+/* Responsive Footer */
+@media (max-width: 991.98px) {
+	.footer-title {
+		margin-top: 1.5rem;
+	}
+
+	.footer-main-content .row > div {
+		margin-bottom: 1.5rem;
+	}
+
+	.footer-credits {
+		margin-top: 1.5rem;
+		text-align: center;
+	}
+
+	.fb-iframe-wrapper {
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.footer-title {
+		font-size: 0.9rem;
+		margin-top: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.footer-text {
+		font-size: 0.85rem;
+	}
+
+	.footer-links li a {
+		font-size: 0.85rem;
+	}
+
+	.footer-main-content .row > div {
+		margin-bottom: 1.25rem;
+	}
+
+	.fb-mock-card {
+		min-width: 180px;
+	}
+
+	.footer-middle {
+		padding: 1rem 0 !important;
+	}
+
+	.footer-credits {
+		font-size: 0.8rem;
+	}
+
+	.footer-copyright {
+		font-size: 0.8rem;
+	}
 }
 

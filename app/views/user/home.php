@@ -15,8 +15,13 @@ $featuredCombos = array_slice($combos ?? [], 0, 3);
 ?>
 <main class="home-page flex-grow-1 px-3 px-md-4 py-4">
     <section class="home-hero">
-        <div class="home-hero-copy">
+        <div class="home-hero-visual">
             <p class="home-kicker mb-2">Agenbee service platform</p>
+            <div class="home-cover-card">
+                <img src="<?php echo _HOST_URL_PUBLIC ?>/img/cover agenbee.png" alt="Agenbee cover" class="home-cover-image">
+            </div>
+        </div>
+        <div class="home-hero-copy">
             <h1 class="home-title mb-3">Giải pháp setup shop & vận hành TMĐT đơn giản, hiệu quả, dễ scale.</h1>
             <p class="home-subtitle mb-4">Chọn gói phù hợp với giai đoạn kinh doanh. Agenbee giúp bạn thiết lập shop, tối ưu sản phẩm và hỗ trợ vận hành thực tế từ A–Z.</p>
             <div class="home-cta-group">
@@ -36,11 +41,6 @@ $featuredCombos = array_slice($combos ?? [], 0, 3);
                     <strong>Setup nhanh</strong>
                     <span>Đốt cháy giai đoạn khởi đầu</span>
                 </div>
-            </div>
-        </div>
-        <div class="home-hero-visual">
-            <div class="home-cover-card">
-                <img src="<?php echo _HOST_URL_PUBLIC ?>/img/cover agenbee.png" alt="Agenbee cover" class="home-cover-image">
             </div>
         </div>
     </section>

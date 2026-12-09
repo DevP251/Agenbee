@@ -295,7 +295,7 @@ $packageAddons = $addons ?? [];
         <!-- Section 1: Hero & Main Info -->
         <section class="detail-hero">
             <div class="detail-hero-img">
-                <img src="<?php echo !empty($pkg['avatar']) ? _HOST_URL_PUBLIC . '/' . $pkg['avatar'] : _HOST_URL_PUBLIC . '/img/service_picture.jpg'; ?>" alt="<?php echo htmlspecialchars($pkg['name'] ?? ''); ?>">
+                <img src="<?php echo !empty($pkg['avatar']) ? _HOST_URL_PUBLIC . '/uploads/' . $pkg['avatar'] : _HOST_URL_PUBLIC . '/img/service_picture.jpg'; ?>" alt="<?php echo htmlspecialchars($pkg['name'] ?? ''); ?>">
             </div>
             <div class="detail-hero-copy">
                 <h1><?php echo htmlspecialchars($pkg['name'] ?? 'Gói dịch vụ'); ?></h1>

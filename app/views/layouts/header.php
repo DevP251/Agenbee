@@ -1,11 +1,7 @@
 <div class="col-12 col-lg-10 col-xl-11 d-flex flex-column main-area">
                 <!-- Header -->
                 <header class="top-header px-3 px-md-4 py-2 border-bottom">
-                    <div class="d-flex align-items-center gap-2 gap-md-3 flex-nowrap header-toolbar">
-                        <div class="search-wrap flex-grow-1">
-                            <i class="bi bi-search"></i>
-                            <input type="text" id="globalSearch" class="form-control" placeholder="Tìm kiếm theo từ khóa...">
-                        </div>
+                    <div class="d-flex align-items-center gap-2 gap-md-3 flex-nowrap header-toolbar justify-content-end">
                         <?php if(isLogin()): ?>
                         <?php
                             $cartCount = isset($cartItemCount) ? (int) $cartItemCount : 0;
